@@ -6534,6 +6534,14 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Shadow
     public abstract void kill();
 
+    @Inject(method = "setHealth(F)V", at = @At("TAIL"), require = 0)
+    private void roundabout$khnumDropDisguiseAtFiveHearts(float health, CallbackInfo ci) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        if (!entity.level().isClientSide() && health <= 10.0F && this.roundabout$isDisguised()) {
+            this.roundabout$clearDisguise();
+        }
+    }
+
     @Shadow
     public abstract void setHealth(float $$0);
 

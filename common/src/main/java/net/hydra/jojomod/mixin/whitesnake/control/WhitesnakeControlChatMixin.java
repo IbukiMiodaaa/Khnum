@@ -3,9 +3,11 @@ package net.hydra.jojomod.mixin.whitesnake.control;
 import net.hydra.jojomod.entity.stand.StandEntity;
 import net.hydra.jojomod.entity.stand.WhitesnakeEntity;
 import net.hydra.jojomod.event.powers.StandUser;
+import net.hydra.jojomod.event.powers.khnum.KhnumChatBlacklist;
 import net.hydra.jojomod.stand.powers.PowersWhitesnake;
 import net.minecraft.network.chat.ChatType;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,7 +25,14 @@ public abstract class WhitesnakeControlChatMixin {
                     + "Lnet/minecraft/network/chat/PlayerChatMessage;"
                     + "Lnet/minecraft/server/level/ServerPlayer;"
                     + "Lnet/minecraft/network/chat/ChatType$Bound;)V"), index = 2)
-    private ChatType.Bound roundaboutWhitesnake$useControlModeName(ChatType.Bound original) {
+    private ChatType.Bound roundaboutWhitesnake$useControlModeName(ChatType.Bound original,
+                                                                    PlayerChatMessage message) {
+        if (((StandUser) player).roundabout$isDisguised()
+                && KhnumChatBlacklist.containsSlur(message.signedContent())) {
+            Component realName = Component.literal(player.getGameProfile().getName())
+                    .withStyle(original.name().getStyle());
+            return new ChatType.Bound(original.chatType(), realName, original.targetName());
+        }
         if (!(((StandUser) player).roundabout$getStandPowers() instanceof PowersWhitesnake powers)
                 || !powers.isPiloting()) {
             return original;
