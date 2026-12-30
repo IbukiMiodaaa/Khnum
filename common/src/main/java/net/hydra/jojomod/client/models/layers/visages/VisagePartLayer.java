@@ -24,6 +24,7 @@ import net.hydra.jojomod.event.powers.visagedata.VisageData;
 import net.hydra.jojomod.item.MaskItem;
 import net.hydra.jojomod.item.ModItems;
 import net.hydra.jojomod.stand.powers.Powers20thCenturyBoy;
+import net.hydra.jojomod.stand.powers.PowersKhnum;
 import net.hydra.jojomod.stand.powers.PowersOasis;
 import net.hydra.jojomod.stand.powers.PowersWalkingHeart;
 import net.hydra.jojomod.stand.powers.PowersWhiteAlbum;
@@ -94,6 +95,9 @@ public class VisagePartLayer<T extends LivingEntity, A extends HumanoidModel<T>>
                 if (entity instanceof Player play) {
                     IPlayerEntity pl = ((IPlayerEntity) play);
                     visage = pl.roundabout$getMaskSlot();
+                    if (visage.isEmpty() && ((StandUser) play).roundabout$getStandPowers() instanceof PowersKhnum) {
+                        visage = ModItems.MODIFICATION_MASK.getDefaultInstance();
+                    }
                     ShapeShifts shift = ShapeShifts.getShiftFromByte(pl.roundabout$getShapeShift());
                     if (shift == ShapeShifts.OVA) {
                         visage = ModItems.ENYA_OVA_MASK.getDefaultInstance();

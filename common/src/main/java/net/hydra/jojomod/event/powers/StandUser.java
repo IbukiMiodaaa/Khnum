@@ -428,6 +428,8 @@ public interface StandUser {
     int roundabout$getKhnumWidth();
     int roundabout$getKhnumHead();
     void roundabout$setKhnumVisage(int height, int width, int head);
+    byte roundabout$getKhnumChest();
+    void roundabout$setKhnumChest(byte chest);
     byte roundabout$getKhnumMobDisguise();
     void roundabout$setKhnumMobDisguise(byte disguise);
     boolean roundabout$hasDiverLegs();

@@ -453,6 +453,7 @@ public class ClientToServerPackets {
 
                         if (((StandUser) sender).roundabout$getStandPowers() instanceof PowersKhnum) {
                             ((StandUser) sender).roundabout$setKhnumVisage((int) vec.x, (int) vec.y, (int) vec.z);
+                            ((StandUser) sender).roundabout$setKhnumChest(chest);
                         } else if (stack.getItem() instanceof ModificationMaskItem) {
                             stack.getOrCreateTagElement("modifications").putInt("height", (int) vec.x);
                             stack.getOrCreateTagElement("modifications").putInt("width", (int) vec.y);

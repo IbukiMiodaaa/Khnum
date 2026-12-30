@@ -178,6 +178,7 @@ public class PowersKhnum extends NewDashPreset {
         StandUser user = (StandUser) self;
         user.roundabout$setKhnumForm(NEUTRAL);
         user.roundabout$setKhnumVisage(237, 135, 135);
+        user.roundabout$setKhnumChest((byte) 0);
         user.roundabout$clearDisguise();
     }
 

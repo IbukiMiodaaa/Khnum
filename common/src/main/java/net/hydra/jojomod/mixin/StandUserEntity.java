@@ -2681,6 +2681,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
         compoundtag.putInt("heat", roundabout$getHeat());
         compoundtag.putBoolean("expTaken", rdbt$getExperienceTaken());
         compoundtag.putByte("khnumForm", roundabout$getKhnumForm());
+        compoundtag.putByte("khnumChest", roundabout$getKhnumChest());
         compoundtag.putInt("khnumHeight", roundabout$getKhnumHeight());
         compoundtag.putInt("khnumWidth", roundabout$getKhnumWidth());
         compoundtag.putInt("khnumHead", roundabout$getKhnumHead());
@@ -2736,6 +2737,9 @@ public abstract class StandUserEntity extends Entity implements StandUser {
             roundabout$setKhnumForm(compoundtag.getByte("khnumForm"));
             this.entityData.set(ROUNDABOUT$KHNUM_TRANSITION_START_FORM, roundabout$getKhnumForm());
             this.entityData.set(ROUNDABOUT$KHNUM_TRANSITION_PROGRESS, 1.0F);
+        }
+        if (compoundtag.contains("khnumChest")) {
+            roundabout$setKhnumChest(compoundtag.getByte("khnumChest"));
         }
         if (compoundtag.contains("khnumHeight")) {
             roundabout$setKhnumVisage(compoundtag.getInt("khnumHeight"), compoundtag.getInt("khnumWidth"),
@@ -4009,6 +4013,7 @@ public abstract class StandUserEntity extends Entity implements StandUser {
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$DISGUISE_ID, Optional.empty());
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$DISGUISE_NAME, "");
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$KHNUM_FORM, (byte) 0);
+            ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$KHNUM_CHEST, (byte) 0);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$KHNUM_TRANSITION_START_FORM, (byte) 0);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$KHNUM_TRANSITION_PROGRESS, 1.0F);
             ((LivingEntity) (Object) this).getEntityData().define(ROUNDABOUT$KHNUM_HEIGHT, 237);
@@ -7050,6 +7055,9 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     private static final EntityDataAccessor<Byte> ROUNDABOUT$KHNUM_FORM = SynchedEntityData.defineId(
             LivingEntity.class, EntityDataSerializers.BYTE);
     @Unique
+    private static final EntityDataAccessor<Byte> ROUNDABOUT$KHNUM_CHEST = SynchedEntityData.defineId(
+            LivingEntity.class, EntityDataSerializers.BYTE);
+    @Unique
     private static final EntityDataAccessor<Byte> ROUNDABOUT$KHNUM_TRANSITION_START_FORM = SynchedEntityData.defineId(
             LivingEntity.class, EntityDataSerializers.BYTE);
     @Unique
@@ -7289,6 +7297,16 @@ public abstract class StandUserEntity extends Entity implements StandUser {
     @Override
     public int roundabout$getKhnumHead() {
         return this.entityData.get(ROUNDABOUT$KHNUM_HEAD);
+    }
+
+    @Override
+    public byte roundabout$getKhnumChest() {
+        return this.entityData.get(ROUNDABOUT$KHNUM_CHEST);
+    }
+
+    @Override
+    public void roundabout$setKhnumChest(byte chest) {
+        this.entityData.set(ROUNDABOUT$KHNUM_CHEST, (byte) Mth.clamp(chest, 0, 3));
     }
 
     @Override

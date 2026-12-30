@@ -13,6 +13,7 @@ import net.hydra.jojomod.item.ModItems;
 import net.hydra.jojomod.item.MaskItem;
 import net.hydra.jojomod.stand.powers.PowersOasis;
 import net.hydra.jojomod.stand.powers.Powers20thCenturyBoy;
+import net.hydra.jojomod.stand.powers.PowersKhnum;
 import net.hydra.jojomod.stand.powers.PowersGreenDay;
 import net.hydra.jojomod.stand.powers.PowersWhiteAlbum;
 import net.hydra.jojomod.util.config.ConfigManager;
@@ -61,6 +62,13 @@ public abstract class VisageHumanoidArmorLayer<T extends LivingEntity, M extends
         }
 
         if ($$3 instanceof Player PE) {
+            if (((StandUser) PE).roundabout$getStandPowers() instanceof PowersKhnum
+                    && ((IPlayerEntity) PE).roundabout$getMaskSlot().isEmpty()
+                    && ((StandUser) PE).roundabout$getKhnumChest() == 3
+                    && !($$3.isInvisible() && ((IEntityAndData) $$3).roundabout$getTrueInvisibility() <= -1)) {
+                ci.cancel();
+                return;
+            }
             if (!((IPlayerEntity)PE).roundabout$getMaskSlot().isEmpty()
                     && ((IPlayerEntity)PE).roundabout$getMaskSlot().getItem() instanceof MaskItem ME
                     && ((!ME.visageData.generateVisageData(PE).rendersArmor()

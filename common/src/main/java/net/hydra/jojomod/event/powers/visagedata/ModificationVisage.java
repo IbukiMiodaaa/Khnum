@@ -5,7 +5,9 @@ import net.hydra.jojomod.access.IPlayerEntity;
 import net.hydra.jojomod.entity.ModEntities;
 import net.hydra.jojomod.entity.visages.JojoNPC;
 import net.hydra.jojomod.entity.visages.mobs.PlayerModifiedNPC;
+import net.hydra.jojomod.event.powers.StandUser;
 import net.hydra.jojomod.item.ModificationMaskItem;
+import net.hydra.jojomod.stand.powers.PowersKhnum;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,8 +24,11 @@ public class ModificationVisage extends NonCharacterVisage {
     public boolean rendersPlayerBreastPart() {
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
+            if (stack.isEmpty() && ((StandUser) pl).roundabout$getStandPowers() instanceof PowersKhnum) {
+                return ((StandUser) pl).roundabout$getKhnumChest() == 2;
+            }
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
-                    return stack.getOrCreateTagElement("modifications").getInt("chest") == 2;
+                return stack.getOrCreateTagElement("modifications").getInt("chest") == 2;
             }
         } else if (self instanceof PlayerModifiedNPC jn){
             return jn.chestType == 2;
@@ -33,6 +38,9 @@ public class ModificationVisage extends NonCharacterVisage {
     public boolean rendersPlayerSmallBreastPart() {
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
+            if (stack.isEmpty() && ((StandUser) pl).roundabout$getStandPowers() instanceof PowersKhnum) {
+                return ((StandUser) pl).roundabout$getKhnumChest() == 1;
+            }
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
                 return stack.getOrCreateTagElement("modifications").getInt("chest") == 1;
             }
@@ -44,6 +52,9 @@ public class ModificationVisage extends NonCharacterVisage {
     public boolean rendersArmor(){
         if (self instanceof Player pl) {
             ItemStack stack = ((IPlayerEntity) pl).roundabout$getMaskSlot();
+            if (stack.isEmpty() && ((StandUser) pl).roundabout$getStandPowers() instanceof PowersKhnum) {
+                return ((StandUser) pl).roundabout$getKhnumChest() == 3;
+            }
             if (stack != null && !stack.isEmpty() && stack.getItem() instanceof ModificationMaskItem) {
                 return stack.getOrCreateTagElement("modifications").getInt("chest") == 3;
             }

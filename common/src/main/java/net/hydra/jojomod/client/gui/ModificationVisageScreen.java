@@ -79,6 +79,7 @@ public class ModificationVisageScreen extends Screen {
             visageHeight = user.roundabout$getKhnumHeight();
             visageWidth = user.roundabout$getKhnumWidth();
             visageHeadSize = user.roundabout$getKhnumHead();
+            chestType = user.roundabout$getKhnumChest();
         }
     }
     int slot = 0;
